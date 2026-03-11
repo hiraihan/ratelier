@@ -1,0 +1,214 @@
+.advantages-section {
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.badge-text {
+    color: var(--accent-secondary);
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.advantages-title {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.advantages-layout {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.advantages-content {
+    flex: 1;
+}
+
+.advantages-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+.advantages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.advantage-item {
+    display: flex;
+    gap: 16px;
+}
+
+.advantage-icon {
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.advantage-text h4 {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.advantage-text p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.advantages-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Custom Mockup CSS Graphic */
+.mockup-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 4/3;
+    transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
+    transition: transform var(--transition-slow);
+}
+
+.mockup-container:hover {
+    transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+}
+
+.mockup-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.mockup-header {
+    height: 32px;
+    background: rgba(30, 30, 30, 0.9);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 8px;
+}
+
+.mockup-header span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border-light);
+}
+
+.mockup-header span:nth-child(1) {
+    background: #ff5f56;
+}
+
+.mockup-header span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.mockup-header span:nth-child(3) {
+    background: #27c93f;
+}
+
+.mockup-body {
+    flex: 1;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(30, 30, 35, 1) 0%, rgba(15, 15, 18, 1) 100%);
+}
+
+.mock-line {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.w-70 {
+    width: 70%;
+    background: linear-gradient(90deg, var(--accent-primary), transparent);
+}
+
+.w-40 {
+    width: 40%;
+    margin-bottom: 32px;
+}
+
+.mock-box {
+    width: 100%;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.mock-grid {
+    display: flex;
+    gap: 16px;
+}
+
+.mock-card {
+    flex: 1;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.mock-pulse {
+    animation: pulse-op 4s infinite alternate;
+}
+
+@keyframes pulse-op {
+    0% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.mockup-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: var(--gradient-primary);
+    filter: blur(100px);
+    opacity: 0.2;
+    z-index: 1;
+}
+
+@media (max-width: 992px) {
+    .advantages-layout {
+        flex-direction: column;
+    }
+
+    .advantages-visual {
+        width: 100%;
+        margin-top: 40px;
+    }
+}

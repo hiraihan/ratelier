@@ -1,0 +1,110 @@
+.wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-full);
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all var(--transition-normal);
+}
+
+.wa-btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.wa-btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: transform var(--transition-fast);
+}
+
+.wa-btn:hover .wa-btn-icon {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* Primary Variant */
+.wa-btn-primary {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+}
+
+.wa-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    z-index: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.wa-btn-primary:hover {
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(126, 184, 218, 0.3);
+}
+
+.wa-btn-primary:hover::before {
+    opacity: 1;
+}
+
+.wa-btn-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+    z-index: 1;
+}
+
+.wa-btn-primary:hover .wa-btn-glow {
+    opacity: 0.1;
+    transform: scale(1);
+}
+
+/* Secondary Variant */
+.wa-btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    backdrop-filter: var(--glass-blur);
+}
+
+.wa-btn-secondary:hover {
+    border-color: var(--accent-primary);
+    background: rgba(126, 184, 218, 0.08);
+    transform: translateY(-2px);
+}
+
+.wa-btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid transparent;
+    background-image: linear-gradient(var(--bg-primary), var(--bg-primary)), var(--gradient-primary);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+.wa-btn-outline:hover {
+    background-image: linear-gradient(var(--bg-card), var(--bg-card)), var(--gradient-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(31, 58, 95, 0.3);
+}
