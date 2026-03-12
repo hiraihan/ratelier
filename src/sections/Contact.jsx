@@ -23,7 +23,7 @@ const Contact = () => {
 
         // Kirim via WhatsApp dengan data form
         // TODO: Ganti dengan nomor WhatsApp asli
-        const phoneNumber = "6281234567890";
+        const phoneNumber = "6285743237041";
         const waMessage = `Halo Ratelier!%0A%0ANama: ${formData.name}%0AEmail: ${formData.email}%0APesan: ${formData.message}`;
         const waUrl = `https://wa.me/${phoneNumber}?text=${waMessage}`;
 
@@ -117,7 +117,7 @@ const Contact = () => {
                             <h3>Langsung Chat</h3>
                             <p>Prefer langsung ngobrol? Hubungi kami via WhatsApp untuk respons lebih cepat.</p>
                             <a
-                                href="https://wa.me/6281234567890?text=Halo%20Ratelier%2C%20saya%20ingin%20bertanya."
+                                href="https://wa.me/6285743237041?text=Halo%20Ratelier%2C%20saya%20ingin%20bertanya."
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="contact-wa-link"

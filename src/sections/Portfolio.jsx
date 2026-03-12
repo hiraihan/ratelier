@@ -13,21 +13,21 @@ const Portfolio = () => {
      */
     const projects = [
         {
-            title: 'E-Commerce Dashboard',
+            title: 'EcoTrack',
             category: 'Dashboard Management',
-            image: '/portfolio/project-1.svg',
-            features: ['Analytics Real-time', 'Order Management', 'Inventory System'],
+            image: '/portfolio/ecotrack.png',
+            features: ['Analytics Real-time', 'Decision Support', 'Predictive Maintenance'],
         },
         {
-            title: 'Firma Hukum Indonesia',
-            category: 'Company Profile',
-            image: '/portfolio/project-2.svg',
-            features: ['Desain Profesional', 'Multi-bahasa', 'Contact Form'],
+            title: 'Digadoin',
+            category: 'Custom Website',
+            image: '/portfolio/digadoin.png',
+            features: ['Design Profesional', 'Service Integration', 'Mobile Friendly'],
         },
         {
             title: 'KedaiCiamik',
             category: 'Landing Page',
-            image: '/portfolio/project-3.svg',
+            image: '/portfolio/kedai.png',
             features: ['Design Modern', 'CTA Optimized', 'SEO Friendly'],
         },
     ];
