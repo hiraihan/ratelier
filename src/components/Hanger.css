@@ -1,0 +1,32 @@
+.hanger {
+  --string: 3rem;
+  position: relative;
+}
+
+.hanger-nail {
+  position: absolute;
+  z-index: 1;
+  top: -0.375rem;
+  left: calc(50% - 0.375rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--steel);
+}
+
+.hanger-body {
+  transform-origin: 50% 0;
+}
+
+.hanger-string {
+  display: block;
+  width: 100%;
+  height: var(--string);
+}
+
+.hanger-string path {
+  fill: none;
+  stroke: var(--steel);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}

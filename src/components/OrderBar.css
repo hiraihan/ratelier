@@ -1,0 +1,37 @@
+.order-bar {
+  position: fixed;
+  z-index: 20;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  background: #fff;
+  box-shadow: 0.3125rem 0.3125rem 0 #0e1726;
+  color: #0e1726;
+  outline: 2px solid #0e1726;
+  text-decoration: none;
+}
+
+.order-bar b {
+  padding: 0.5rem 0.875rem 0.5625rem;
+  background: #0e1726;
+  color: #fff;
+  font-weight: 650;
+}
+
+.order-bar:hover b {
+  background: #1d4fb8;
+}
+
+@media (max-width: 600px) {
+  .order-bar {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: space-between;
+    padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom)) 1.25rem;
+    box-shadow: none;
+  }
+}

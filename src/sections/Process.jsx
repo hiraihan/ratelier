@@ -1,64 +1,44 @@
+import Hanger from '../components/Hanger';
+import { PageSketch } from '../components/Page';
+import { FIRST_PARTS, PARTS, STEPS } from '../data/site';
+import { planFor } from '../lib/order';
 import './Process.css';
-import { MessageSquare, Palette, Code2, Rocket } from 'lucide-react';
-import useScrollReveal from '../hooks/useScrollReveal';
 
-const Process = () => {
-    const headerRef = useScrollReveal();
-    const stepsRef = useScrollReveal({ threshold: 0.1 });
+export default function Process({ chosen, shopName, address }) {
+  const shown = chosen.length ? chosen : FIRST_PARTS;
+  const plan = planFor(shown);
+  const notes = PARTS.filter((part) => shown.includes(part.id));
 
-    const steps = [
-        {
-            icon: MessageSquare,
-            number: '01',
-            title: 'Konsultasi',
-            description: 'Kami mendengarkan kebutuhan Anda secara mendalam dan memberikan rekomendasi solusi terbaik.'
-        },
-        {
-            icon: Palette,
-            number: '02',
-            title: 'Desain',
-            description: 'Tim desain kami membuat mockup visual yang detail sebelum masuk ke tahap development.'
-        },
-        {
-            icon: Code2,
-            number: '03',
-            title: 'Development',
-            description: 'Kode ditulis dengan standar terbaik — bersih, cepat, dan mudah dikelola.'
-        },
-        {
-            icon: Rocket,
-            number: '04',
-            title: 'Launch & Support',
-            description: 'Website Anda go-live dengan dukungan pasca-peluncuran untuk memastikan semuanya berjalan lancar.'
-        }
-    ];
-
-    return (
-        <section id="process" className="section process-section">
-            <div className="container">
-                <div className="section-header reveal" ref={headerRef}>
-                    <h2 className="section-title">Bagaimana Kami <span className="text-gradient">Bekerja</span>.</h2>
-                    <p className="section-subtitle">
-                        Proses yang transparan dan terstruktur, dari ide awal hingga website Anda tayang.
-                    </p>
-                </div>
-
-                <div className="process-timeline reveal-stagger" ref={stepsRef}>
-                    {steps.map((step, index) => (
-                        <div key={index} className="process-step">
-                            <div className="process-step-number">{step.number}</div>
-                            <div className="process-step-icon">
-                                <step.icon size={24} />
-                            </div>
-                            <h3 className="process-step-title">{step.title}</h3>
-                            <p className="process-step-desc">{step.description}</p>
-                            {index < steps.length - 1 && <div className="process-connector"></div>}
-                        </div>
+  return (
+    <section id="cara-kerja" className="process" aria-labelledby="process-title">
+      <div className="wrap">
+        <h2 id="process-title">Halaman yang sama, empat tahap</h2>
+        <ol className="process-steps">
+          {STEPS.map((step, index) => (
+            <li key={step.id}>
+              <Hanger nudge={index % 2 ? 26 : -26} delay={index * 70}>
+                {step.id === 'konsultasi' ? (
+                  <div className="process-note" aria-hidden="true">
+                    <p>{shopName}, perlu:</p>
+                    {notes.slice(0, 8).map((part) => (
+                      <p key={part.id}>– {part.label.toLowerCase()}</p>
                     ))}
-                </div>
-            </div>
-        </section>
-    );
-};
-
-export default Process;
+                    {notes.length > 8 && <p>+ {notes.length - 8} lagi</p>}
+                  </div>
+                ) : (
+                  <PageSketch chosen={shown} name={shopName} address={address} stage={step.id} />
+                )}
+              </Hanger>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="process-time">
+          Untuk isi seperti ini, pengerjaannya sekitar <b>{plan.time}</b> dan kami bantu selama <b>{plan.support}</b>{' '}
+          setelah tayang.
+        </p>
+      </div>
+    </section>
+  );
+}

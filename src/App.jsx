@@ -1,37 +1,44 @@
-import Navbar from './components/Navbar';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
-import Hero from './sections/Hero';
-import Services from './sections/Services';
-import Portfolio from './sections/Portfolio';
-import Advantages from './sections/Advantages';
+import { useState } from 'react';
+import Header from './components/Header';
+import OrderBar from './components/OrderBar';
+import { FIRST_PARTS } from './data/site';
+import { planFor, sampleAddress } from './lib/order';
+import Builder from './sections/Builder';
+import Nota from './sections/Nota';
+import Prices from './sections/Prices';
 import Process from './sections/Process';
-import Pricing from './sections/Pricing';
-import Testimonials from './sections/Testimonials';
-import FAQ from './sections/FAQ';
-import Contact from './sections/Contact';
-import FinalCTA from './sections/FinalCTA';
-import Footer from './sections/Footer';
+import Questions from './sections/Questions';
+import Works from './sections/Works';
 
-function App() {
+export default function App() {
+  const [chosen, setChosen] = useState(FIRST_PARTS);
+  const [name, setName] = useState('');
+  const shopName = name.trim() || 'Toko Anda';
+  const address = sampleAddress(shopName);
+  const plan = planFor(chosen);
+
   return (
-    <div className="app">
-      <Navbar />
+    <>
+      <a className="skip" href="#rak">
+        Langsung ke isi
+      </a>
+      <Header />
       <main>
-        <Hero />
-        <Services />
-        <Portfolio />
-        <Advantages />
-        <Process />
-        <Pricing />
-        <Testimonials />
-        <FAQ />
-        <Contact />
-        <FinalCTA />
+        <Builder
+          chosen={chosen}
+          setChosen={setChosen}
+          name={name}
+          setName={setName}
+          shopName={shopName}
+          address={address}
+        />
+        <Works />
+        <Process chosen={chosen} shopName={shopName} address={address} />
+        <Prices plan={plan} onPick={setChosen} />
+        <Questions />
+        <Nota chosen={chosen} name={name} setName={setName} />
       </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+      <OrderBar plan={plan} />
+    </>
   );
 }
-
-export default App;

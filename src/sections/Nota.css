@@ -1,0 +1,262 @@
+.nota-section {
+  overflow: clip;
+  padding: 6rem 0 2rem;
+  border-top: 1rem solid var(--stripe);
+  background: var(--gloss);
+  color: #fff;
+}
+
+.nota-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 3rem clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.nota-side > p,
+.nota-side dl {
+  margin-top: 1.75rem;
+  max-width: 26rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.nota-side dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1.5px solid rgb(255 255 255 / 45%);
+}
+
+.nota-side dl div:first-child {
+  border-top: 1.5px solid rgb(255 255 255 / 45%);
+}
+
+/* Rangkap tiga: putih, merah muda, kuning. */
+.nota-stack {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+.nota-stack::before,
+.nota-stack::after {
+  position: absolute;
+  inset: 0 0 1.25rem;
+  background: #ffd3de;
+  content: '';
+  rotate: 1.6deg;
+  translate: 0.5rem 0.5rem;
+}
+
+.nota-stack::before {
+  background: #ffe27a;
+  rotate: 3deg;
+  translate: 0.875rem 0.875rem;
+}
+
+.nota {
+  --print: #1b3f9c;
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 2rem 2rem;
+  background: #fff;
+  color: var(--print);
+}
+
+.nota header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px double var(--print);
+  font-size: 0.9375rem;
+}
+
+.nota-brand {
+  grid-column: 1 / -1;
+  font-size: 2rem;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.nota-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 1.125rem;
+}
+
+.nota-line span {
+  flex: none;
+  font-size: 0.9375rem;
+}
+
+.nota-line :is(input, textarea) {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px dotted var(--print);
+  border-radius: 0;
+  background: none;
+  color: #12172b;
+  font-family: var(--hand);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.nota-note {
+  align-items: flex-start;
+}
+
+.nota-line textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 2lh;
+  border-bottom: 0;
+  background: linear-gradient(#0000 calc(100% - 1.5px), rgb(27 63 156 / 45%) 0) 0 0 / 100% 1lh local;
+}
+
+.nota-line textarea::placeholder {
+  color: #5d6a8c;
+}
+
+.nota-line input[aria-invalid='true'] {
+  border-bottom: 2px solid #c4240f;
+}
+
+.nota-error {
+  margin-top: 0.375rem;
+  color: #c4240f;
+  font-weight: 650;
+}
+
+.nota table {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+}
+
+.nota :is(th, td) {
+  height: 2.125rem;
+  padding: 0 0.625rem;
+  border: 1.5px solid var(--print);
+  text-align: left;
+}
+
+.nota thead th {
+  font-size: 0.875rem;
+  font-stretch: 88%;
+  font-weight: 650;
+}
+
+.nota :is(th, td):first-child {
+  width: 5.75rem;
+}
+
+.nota tbody td {
+  border-block-color: rgb(27 63 156 / 35%);
+  color: #12172b;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.nota tbody td:first-child {
+  text-align: center;
+}
+
+.nota .nota-plan {
+  width: 9rem;
+  text-transform: capitalize;
+}
+
+.nota tfoot :is(th, td) {
+  height: 3rem;
+}
+
+.nota tfoot th {
+  font-weight: 650;
+}
+
+.nota tfoot td {
+  color: #c4240f;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.nota-send {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 0.9375rem 1rem 1rem;
+  background: #0f7a41;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.nota-send:hover {
+  background: #0a5c30;
+}
+
+.nota-status {
+  min-height: 1.5rem;
+  margin-top: 0.625rem;
+}
+
+.nota-status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 5rem;
+}
+
+@media (max-width: 900px) {
+  .nota-section {
+    padding-top: 4rem;
+  }
+
+  .nota-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nota-stack {
+    margin-inline: -0.25rem;
+  }
+
+  .nota {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .nota :is(th, td) {
+    padding-inline: 0.4375rem;
+  }
+
+  .nota :is(th, td):first-child {
+    width: 4.75rem;
+  }
+
+  .nota .nota-plan {
+    width: 6.75rem;
+  }
+
+  .nota tfoot td {
+    white-space: normal;
+  }
+
+  .footer {
+    margin-top: 3.5rem;
+  }
+}

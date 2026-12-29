@@ -1,0 +1,175 @@
+.prices {
+  padding: 6rem 0;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.price {
+  padding: 2rem 0 2.25rem;
+  border-bottom: 2px solid currentColor;
+}
+
+.prices h2 + .price {
+  margin-top: 1rem;
+}
+
+.price h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: clamp(2rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Titik-titik papan menu warung. */
+.price-dots {
+  flex: 1;
+  height: 0.09em;
+  min-width: 1.5rem;
+  background: radial-gradient(circle, currentColor 0.036em, #0000 0.042em) 0 50% / 0.22em 100%;
+}
+
+.price-amount {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Lingkaran spidol pada paket yang cocok. */
+.price-amount svg {
+  position: absolute;
+  inset: -0.3em -0.4em;
+  width: calc(100% + 0.8em);
+  height: calc(100% + 0.6em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.price-amount path {
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: marker-draw 700ms ease-out;
+}
+
+@keyframes marker-draw {
+  from {
+    stroke-dasharray: 0 1700;
+  }
+
+  to {
+    stroke-dasharray: 1700 0;
+  }
+}
+
+.price-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1.2fr) 12rem;
+  gap: 1.5rem clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: start;
+  margin-top: 1.5rem;
+  line-height: 1.5;
+}
+
+.price-fit em {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--marker);
+  font-family: var(--hand);
+  font-size: 1.625rem;
+  font-style: normal;
+  line-height: 1.05;
+}
+
+.price ul {
+  padding: 0;
+  list-style: none;
+}
+
+.price dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.price dd {
+  font-weight: 700;
+}
+
+.price-detail > a {
+  padding: 0.6875rem 1.125rem 0.75rem;
+  background: var(--on-sun);
+  color: var(--sun);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.price-detail > a:hover {
+  background: var(--marker);
+  color: #fff;
+}
+
+.prices-foot {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 1100px) {
+  .price-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .price-detail > a {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .prices {
+    padding: 4rem 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .price h3 {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .price-dots {
+    display: none;
+  }
+
+  .price-name {
+    width: 100%;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .price-amount {
+    font-size: 2.5rem;
+  }
+
+  .is-fit .price-amount {
+    margin-block: 0.5rem 0.25rem;
+  }
+
+  .price-amount svg {
+    inset: -0.15em -0.3em;
+    width: calc(100% + 0.6em);
+    height: calc(100% + 0.3em);
+  }
+
+  .price-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price-amount path {
+    animation: none;
+  }
+}
