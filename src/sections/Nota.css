@@ -1,8 +1,7 @@
 .nota-section {
   overflow: clip;
   padding: 6rem 0 2rem;
-  border-top: 1rem solid var(--stripe);
-  background: var(--gloss);
+  background: var(--brick);
   color: #fff;
 }
 
@@ -117,11 +116,9 @@
 
 .nota-brand {
   grid-column: 1 / -1;
-  font-size: 2rem;
-  font-stretch: 112%;
-  font-weight: 800;
+  font-family: var(--display);
+  font-size: 2.25rem;
   line-height: 1.1;
-  letter-spacing: -0.045em;
 }
 
 .nota-line {
@@ -267,7 +264,7 @@
 
 @media (max-width: 900px) {
   .nota-section {
-    padding-top: 4rem;
+    padding: 4rem 0 calc(6rem + env(safe-area-inset-bottom));
   }
 
   .nota-grid {

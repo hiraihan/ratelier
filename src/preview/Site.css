@@ -18,6 +18,7 @@
 
 .site h2,
 .site h3 {
+  font-family: var(--text);
   font-size: 1.875rem;
   font-stretch: 106%;
   font-weight: 800;

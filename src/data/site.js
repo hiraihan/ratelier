@@ -17,13 +17,6 @@ export const PARTS = [
   { id: 'wa', label: 'Tombol WhatsApp', plan: 'starter' },
 ];
 
-/** Susunan gantungan di dinding, per rel. */
-export const RAILS = [
-  ['cerita', 'depan', 'peta', 'daftar'],
-  ['galeri', 'halaman', 'wa', 'seo'],
-  ['bayar', 'gerak', 'login', 'dasbor'],
-];
-
 export const FIRST_PARTS = ['depan', 'daftar', 'wa'];
 
 /** Dari yang paling ringan ke yang paling lengkap. */

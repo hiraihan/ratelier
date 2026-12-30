@@ -10,10 +10,8 @@ export default function Page({ chosen, sample, slots, viewRef, frameRef, swing, 
       <div className="page-frame" ref={frameRef}>
         <p className="page-bar">{sample.address}</p>
         <div className="page-view" ref={viewRef} tabIndex={0} role="group" aria-label="Halaman contoh">
-          {chosen.length < 4 && (
-            <p className="page-empty">
-              {chosen.length ? 'Klik bagian lain di rak untuk menambah.' : 'Halamannya masih kosong. Klik salah satu bagian di rak.'}
-            </p>
+          {chosen.length === 0 && (
+            <p className="page-empty">Halamannya masih kosong. Klik salah satu bagian di rak.</p>
           )}
           {PARTS.filter((part) => chosen.includes(part.id)).map((part) => (
             <button

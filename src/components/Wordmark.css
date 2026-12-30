@@ -1,0 +1,13 @@
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wordmark-face {
+  fill: var(--sign);
+}
+
+.wordmark-side {
+  fill: var(--sign-side);
+}

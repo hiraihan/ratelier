@@ -1,12 +1,12 @@
 .process {
   overflow: clip;
   padding: 6rem 0;
-  background: var(--ice);
-  color: var(--on-ice);
+  background: var(--blush);
+  color: var(--on-blush);
 }
 
 .process-steps {
-  --shade: var(--ice-shade);
+  --shade: var(--blush-shade);
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -47,7 +47,7 @@
 .process-note {
   min-height: 17rem;
   padding: 1.25rem 1.25rem 1.5rem;
-  background: #ffd3de;
+  background: #ffe27a;
   box-shadow: 0.75rem 0.75rem 0 var(--shade);
   color: #1b3f9c;
   font-family: var(--hand);

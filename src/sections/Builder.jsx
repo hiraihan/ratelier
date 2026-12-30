@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import LightSwitch from '../components/LightSwitch';
 import Page from '../components/Page';
 import Rack from '../components/Rack';
 import Tins from '../components/Tins';
+import Wordmark from '../components/Wordmark';
 import { TRADES } from '../data/trades';
-import { planFor, togglePart } from '../lib/order';
+import { chatLink, HELLO, planFor, togglePart } from '../lib/order';
 import { fly, lift } from '../lib/flight';
 import { pour } from '../lib/pour';
 import { NAME_LIMIT } from '../lib/share';
@@ -161,83 +163,85 @@ export default function Builder({ chosen, setChosen, name, setName, sample, setT
   };
 
   return (
-    <section id="rak" className="builder" aria-labelledby="builder-title">
-      <div className="wrap builder-grid">
-        <div className="builder-intro">
-          <h1 id="builder-title">
-            <span>Website untuk usaha Anda, </span>
-            <span>mulai Rp800.000</span>
-          </h1>
-          <p>
-            Pilih bagian yang Anda perlukan dari rak ini, nanti kelihatan harga dan lama pengerjaannya.
-          </p>
-          <fieldset className="trades">
-            <legend>Jenis usaha</legend>
-            {TRADES.map((trade) => (
-              <label key={trade.id}>
-                <input
-                  type="radio"
-                  name="usaha"
-                  value={trade.id}
-                  checked={sample.trade.id === trade.id}
-                  onChange={() => chooseTrade(trade.id)}
-                />
-                <span>{trade.label}</span>
-              </label>
-            ))}
-          </fieldset>
-          <label className="builder-name">
-            <span>Nama usaha</span>
-            <input
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder={sample.trade.shop}
-              maxLength={NAME_LIMIT}
-              autoComplete="organization"
-            />
-          </label>
-        </div>
-
-        <div className="builder-rack">
-          <Rack
-            chosen={chosen}
-            sample={sample}
-            pegs={pegs}
-            onToggle={toggle}
-            onGrab={grab}
-          />
-        </div>
-
-        <div className="builder-page">
-          <Page
-            chosen={chosen}
-            sample={sample}
-            slots={slots}
-            viewRef={viewRef}
-            frameRef={frameRef}
-            swing={pageSwing}
-            bodyRef={pageBody}
-            waiting={waiting}
-            onRemove={(id) => move(id)}
-          />
-          <div className="page-tools">
-            <Tins paint={paint} onPick={choosePaint} />
-            <button
-              type="button"
-              className="try"
-              disabled={!plan}
-              onClick={() => onPreview(frameRef.current)}
-            >
-              Coba websitenya
-            </button>
+    <section className="builder" aria-labelledby="builder-title">
+      <div className="wrap">
+        <Wordmark />
+        <div className="builder-grid">
+          <div id="depan" className="hero">
+            <h1 id="builder-title">
+              Website untuk usaha Anda, <span>mulai Rp800.000</span>
+            </h1>
+            <p>Pilih isinya dari rak, lihat contohnya langsung tersusun, lalu kirim notanya lewat WhatsApp.</p>
+            <div className="hero-actions">
+              <a className="hero-go" href="#rak">
+                Pilih isi websitenya
+              </a>
+              <a className="hero-chat" href={chatLink(HELLO)} target="_blank" rel="noopener noreferrer">
+                Tanya dulu di WhatsApp
+              </a>
+            </div>
+            <LightSwitch />
           </div>
-          <a className="price-tag" href="#nota">
-            <span className="price-tag-text" aria-live="polite">
-              <b>{plan ? plan.price : 'Belum ada harga'}</b>
-              <span>{plan ? `Paket ${plan.name}, ${plan.time}` : 'Pilih bagiannya dulu'}</span>
-            </span>
-            <span className="price-tag-go">Pesan</span>
-          </a>
+
+          <div className="builder-page">
+            <Page
+              chosen={chosen}
+              sample={sample}
+              slots={slots}
+              viewRef={viewRef}
+              frameRef={frameRef}
+              swing={pageSwing}
+              bodyRef={pageBody}
+              waiting={waiting}
+              onRemove={(id) => move(id)}
+            />
+            <div className="page-tools">
+              <Tins paint={paint} onPick={choosePaint} />
+              <button type="button" className="try" disabled={!plan} onClick={() => onPreview(frameRef.current)}>
+                Coba websitenya
+              </button>
+            </div>
+            <a className="price-tag" href="#nota">
+              <span className="price-tag-text" aria-live="polite">
+                <b>{plan ? plan.price : 'Belum ada harga'}</b>
+                <span>{plan ? `Paket ${plan.name}, ${plan.time}` : 'Pilih bagiannya dulu'}</span>
+              </span>
+              <span className="price-tag-go">Pesan</span>
+            </a>
+          </div>
+
+          <section id="rak" className="builder-rack" aria-labelledby="rack-title">
+            <h2 id="rack-title">Pilih isinya</h2>
+            <p className="builder-hint">Paketnya mengikuti bagian paling lengkap yang Anda ambil.</p>
+            <div className="builder-shop">
+              <fieldset className="trades">
+                <legend>Jenis usaha</legend>
+                {TRADES.map((trade) => (
+                  <label key={trade.id}>
+                    <input
+                      type="radio"
+                      name="usaha"
+                      value={trade.id}
+                      checked={sample.trade.id === trade.id}
+                      onChange={() => chooseTrade(trade.id)}
+                    />
+                    <span>{trade.label}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <label className="builder-name">
+                <span>Nama usaha</span>
+                <input
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder={sample.trade.shop}
+                  maxLength={NAME_LIMIT}
+                  autoComplete="organization"
+                />
+              </label>
+            </div>
+            <Rack chosen={chosen} sample={sample} pegs={pegs} onToggle={toggle} onGrab={grab} />
+          </section>
         </div>
       </div>
     </section>

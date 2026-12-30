@@ -1,8 +1,10 @@
 @import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource/nanum-pen-script/latin-400.css';
+@import '@fontsource/shrikhand/latin-400.css';
 
 :root {
-  /* Dinding toko: cat biru muda di atas, biru kilap di bawah, strip merah di batasnya. */
+  /* Tiap bagian punya cat sendiri, dan lidah awning memakai cat yang sama:
+     wall = pilih isi, gloss = karya, blush = cara kerja, sun = harga, ice = tanya jawab, brick = nota. */
   --wall: #a3daf2;
   --shade: #74bddd;
   --on-wall: #0e1726;
@@ -16,12 +18,20 @@
   --sun: #ffcb1f;
   --on-sun: #0e1726;
   --marker: #c4240f;
+  --blush: #ffb3cd;
+  --blush-shade: #ee8fb0;
+  --on-blush: #0e1726;
+  --brick: #d02a16;
+  --sign: #d02a16;
+  --sign-side: #0e1726;
   --steel: #0e1726;
   --pen: #1b3f9c;
 
+  --text: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --display: 'Shrikhand', 'Archivo Variable', Georgia, serif;
   --hand: 'Nanum Pen Script', 'Segoe Print', 'Bradley Hand', cursive;
   --gutter: clamp(1.25rem, 3.4vw, 3rem);
-  --bar: 4rem;
+  --bar: 3.25rem;
 }
 
 /* Lampu dimatikan: toko yang sama di malam hari. */
@@ -29,15 +39,21 @@
   --wall: #16324a;
   --shade: #0d2134;
   --on-wall: #eaf5fb;
-  --gloss: #0d1f4d;
-  --gloss-shade: #07122f;
+  --gloss: #122c70;
+  --gloss-shade: #0b1c4a;
   --stripe: #b42917;
-  --ice: #101c2a;
-  --ice-shade: #070e17;
+  --ice: #22384c;
+  --ice-shade: #15263a;
   --on-ice: #eaf5fb;
-  --sun: #2b2407;
+  --sun: #5c3a0a;
   --on-sun: #ffd95c;
   --marker: #ff8a75;
+  --blush: #5c2540;
+  --blush-shade: #42182d;
+  --on-blush: #ffd9e6;
+  --brick: #8f2212;
+  --sign: #ffcb1f;
+  --sign-side: #8f1d0e;
   --steel: #7d92a5;
   --pen: #ffd95c;
 }
@@ -83,7 +99,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--bar);
+  scroll-padding-top: calc(var(--bar) + 1.5rem);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -91,18 +107,18 @@ body {
   overflow-x: clip;
   background: var(--wall);
   color: var(--on-wall);
-  font-family: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  font-family: var(--text);
   font-size: 1.0625rem;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
 h2 {
-  font-size: clamp(2.25rem, 4.6vw, 4rem);
-  font-stretch: 106%;
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-family: var(--display);
+  font-size: clamp(2.375rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -122,7 +138,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--stripe);
+  outline: 3px solid var(--steel);
   outline-offset: 3px;
 }
 
@@ -174,8 +190,9 @@ button {
   }
 }
 
+/* Di HP awning-nya ada di bawah layar, jadi tidak ada yang menutupi bagian atas. */
 @media (max-width: 900px) {
   :root {
-    --bar: 3.5rem;
+    --bar: 0rem;
   }
 }

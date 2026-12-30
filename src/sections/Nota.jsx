@@ -189,7 +189,7 @@ export default function Nota({ chosen, name, setName, link }) {
 
       <footer className="wrap footer">
         <p>© {new Date().getFullYear()} Ratelier</p>
-        <a href="#rak">Kembali ke atas</a>
+        <a href="#top">Kembali ke atas</a>
       </footer>
     </section>
   );

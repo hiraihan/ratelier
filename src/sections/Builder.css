@@ -1,44 +1,109 @@
 .builder {
+  position: relative;
   overflow: clip;
-  padding: 2.75rem 0 5rem;
+  padding: 3.25rem 0 6rem;
   background: var(--wall);
   color: var(--on-wall);
 }
 
 .builder-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 23rem;
+  grid-template-columns: minmax(0, 1fr) 26rem;
   grid-template-rows: auto 1fr;
-  gap: 2.5rem clamp(2.5rem, 5vw, 5rem);
+  column-gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-.builder-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.125rem 2.5rem;
-  align-items: end;
-  container-type: inline-size;
+/* Mengisi sisa layar pertama di bawah papan nama. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: calc(100svh - var(--bar) - 3.25rem - min(18.4vw, 17rem));
+  padding: 2.75rem 0 3rem;
 }
 
-/* Tiap kalimat satu baris, selebar rak di bawahnya. */
-.builder h1 {
-  grid-column: 1 / -1;
-  font-size: clamp(2.625rem, 6.7cqw, 5.25rem);
-  font-stretch: 108%;
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
+.hero h1 {
+  max-width: 13em;
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
 }
 
-.builder h1 span {
-  display: block;
+.hero h1 span {
+  white-space: nowrap;
 }
 
-.builder-intro p {
-  grid-column: 1 / -1;
-  text-wrap: pretty;
-  font-size: 1.125rem;
+.hero p {
+  max-width: 33rem;
+  margin-top: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: center;
+  margin: 1.75rem 0 2rem;
+}
+
+/* Tombol utama dipotong dari kain awning yang sama. */
+.hero-go {
+  padding: 1rem 1.75rem 1.5rem;
+  background: var(--brick);
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.5625rem) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 96%, #0000) left bottom / 1.5rem 0.625rem round no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.5625rem) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 96%, #0000) left bottom / 1.5rem 0.625rem round no-repeat;
+}
+
+.hero-go:hover {
+  background: #0e1726;
+}
+
+.hero-go:focus-visible {
+  outline-color: #fff;
+  outline-offset: -0.375rem;
+}
+
+.hero-chat {
+  padding: 0.5rem 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.hero .light-switch {
+  margin-top: auto;
+}
+
+.builder-rack {
+  padding-top: 2rem;
+  scroll-margin-top: 1rem;
+}
+
+.builder-hint {
+  margin-top: 0.625rem;
+  font-size: 1.125rem;
+}
+
+.builder-shop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  align-items: flex-end;
+  margin: 1.75rem 0 3.5rem;
 }
 
 .trades {
@@ -79,7 +144,7 @@
 }
 
 .trades label:has(:focus-visible) {
-  outline: 3px solid var(--stripe);
+  outline: 3px solid var(--steel);
   outline-offset: 3px;
 }
 
@@ -112,12 +177,15 @@
   opacity: 0.62;
 }
 
+/* Halaman contoh menggantung di depan papan nama, lalu tetap di samping rak saat digulir. */
 .builder-page {
   grid-row: 1 / 3;
   grid-column: 2;
   position: sticky;
-  top: calc(var(--bar) + 1.25rem);
+  z-index: 1;
+  top: calc(var(--bar) + 2.5rem);
   align-self: start;
+  margin-top: 0.125rem;
 }
 
 /* Papan kecil di bawah halaman: cat dan tombol mencoba. */
@@ -132,15 +200,15 @@
 .try {
   flex: none;
   min-height: 2.75rem;
-  padding: 0 0.875rem 0.0625rem;
-  background: #d02a16;
+  padding: 0 1rem 0.0625rem;
+  background: #0e1726;
   color: #fff;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .try:hover {
-  background: #0e1726;
+  background: #1d4fb8;
 }
 
 .try:disabled {
@@ -209,62 +277,90 @@
     grid-template-columns: minmax(0, 1fr) 20rem;
     column-gap: 2.25rem;
   }
-
-  .builder-intro {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 900px) {
   .builder {
-    padding-bottom: 3.5rem;
+    padding: 3.25rem 0 3.5rem;
   }
 
   .builder-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    gap: 2rem;
   }
 
-  /* Rak langsung di atas halaman, supaya keduanya terlihat bersamaan. */
-  .builder-intro {
-    display: contents;
+  .hero {
+    position: relative;
+    min-height: 0;
+    padding: 1.75rem 0 2.75rem;
   }
 
-  .builder h1 {
-    font-size: clamp(2rem, 10.2vw, 3rem);
+  .hero-actions {
+    margin-bottom: 0;
   }
 
-  .builder-intro p {
-    margin-top: -0.75rem;
+  .hero .light-switch {
+    position: absolute;
+    right: 0;
+    bottom: 2.75rem;
+  }
+
+  /* Menunya ada di bawah layar, jadi awning di atas toko ini hanya kain. */
+  .builder::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2rem;
+    background: repeating-linear-gradient(90deg, var(--brick) 0 2rem, #fff 2rem 4rem);
+    content: '';
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% 1.0625rem no-repeat,
+      radial-gradient(50% 100% at 50% 0, #000 96%, #0000) left bottom / 2rem 1rem repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% 1.0625rem no-repeat,
+      radial-gradient(50% 100% at 50% 0, #000 96%, #0000) left bottom / 2rem 1rem repeat-x;
   }
 
   .builder-page {
-    display: contents;
-  }
-
-  .builder-page > *,
-  .trades,
-  .builder-name {
+    position: relative;
+    grid-row: auto;
+    grid-column: auto;
+    top: auto;
     width: min(100%, 24rem);
-    justify-self: center;
-  }
-
-  .page-tools {
-    margin-top: 0.25rem;
-  }
-
-  .trades,
-  .builder-name {
-    order: 1;
-  }
-
-  .price-tag {
-    order: 2;
-    margin-top: 0;
+    margin: 0 auto;
   }
 
   .page-view {
-    height: 21rem;
+    height: clamp(17rem, 44vw, 21rem);
+  }
+
+  /* Rak langsung di bawah halaman, supaya keduanya terlihat bersamaan saat bagiannya diambil. */
+  .builder-rack {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.75rem;
+    scroll-margin-top: 29.5rem;
+  }
+
+  .builder-rack .rack {
+    order: -1;
+    margin-top: 1rem;
+  }
+
+  .builder-rack h2 {
+    order: -1;
+  }
+
+  .builder-hint {
+    margin-top: 1.5rem;
+  }
+
+  .builder-shop {
+    margin: 1.75rem 0 0;
+  }
+
+  .builder-name {
+    width: 100%;
   }
 }

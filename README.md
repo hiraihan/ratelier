@@ -20,4 +20,4 @@ Semuanya ada di `src/data/site.js`: nomor WhatsApp, bagian di rak, harga paket, 
 
 Contoh tiap jenis usaha (kedai, toko baju, laundry, bengkel, salon) ada di `src/data/trades.js`. Gambar barangnya di `src/parts/Good.jsx`.
 
-Warna dinding, termasuk versi "lampu dimatikan", dan lima warna cat contoh ada di awal `src/index.css`.
+Warna tiap bagian, termasuk versi "lampu dimatikan", dan lima warna cat contoh ada di awal `src/index.css`. Lidah awning di menu memakai warna yang sama dengan bagian yang ditujunya (`src/components/Header.css`).

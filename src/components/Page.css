@@ -90,13 +90,6 @@
   }
 }
 
-/* Di layar pendek tidak ada ruang kosong untuk petunjuknya. */
-@media (max-width: 900px), (max-height: 820px) {
-  .page-view:has(.slot) .page-empty {
-    display: none;
-  }
-}
-
 .flight {
   position: fixed;
   z-index: 50;

@@ -1,272 +1,211 @@
-/* Balok baja di atas segalanya. Papan nama dan plat menu tergantung menembus tepi bawahnya. */
-.header {
+/* Kain awning di atas segalanya. Bayangannya jatuh ke dinding mengikuti lekuk lidahnya. */
+.canopy {
   position: sticky;
   z-index: 25;
   top: 0;
   height: var(--bar);
-  background: #0e1726;
-  color: #fff;
+  filter: drop-shadow(0 0.375rem 0 rgb(14 23 38 / 20%));
 }
 
-/* Cat merah yang memanjang sejauh halaman sudah dibaca. */
-.header::after {
-  position: absolute;
-  right: 0;
-  bottom: -0.375rem;
-  left: 0;
-  height: 0.375rem;
-  background: #e5341f;
-  content: '';
-  transform-origin: 0 0;
-}
-
-@supports (animation-timeline: scroll()) {
-  .header::after {
-    animation: header-paint linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
-@keyframes header-paint {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-.header :focus-visible {
-  outline-color: #ffcb1f;
-  outline-offset: -5px;
-}
-
-.header-row {
+.canopy nav {
   display: flex;
-  align-items: stretch;
   height: 100%;
 }
 
-.header a {
+.flap {
+  position: relative;
+  --scallop: 2.75rem;
+  isolation: isolate;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--on-flap);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  word-spacing: 0.06em;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.brand {
-  z-index: 1;
-  align-self: flex-start;
-  margin-right: auto;
+/* Kainnya terpisah dari tulisannya, jadi garis fokus tidak ikut terpotong lekuknya. */
+.flap::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -0.875rem;
+  background: var(--flap);
+  content: '';
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.8125rem) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 96%, #0000) left bottom / var(--scallop) 0.875rem round no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.8125rem) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 96%, #0000) left bottom / var(--scallop) 0.875rem round no-repeat;
+  transition: inset 360ms cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
-.brand span {
-  display: block;
-  padding: 0.6875rem 1.125rem 1.125rem;
-  background: #ffcb1f;
-  box-shadow: 0.3125rem 0.3125rem 0 rgb(14 23 38 / 35%);
-  color: #0e1726;
-  font-size: 2.375rem;
-  font-stretch: 125%;
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: -0.06em;
-  transform-origin: 12% 0;
+.flap > * {
+  transition: translate 360ms cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
-.brand:focus-visible {
-  outline-color: #0e1726;
+.flap:focus-visible {
+  outline-color: var(--on-flap);
+  outline-offset: -0.375rem;
 }
 
-.header-links {
+.flap-brand {
+  --flap: #0e1726;
+  --on-flap: #ffcb1f;
+  flex: 0 0 auto;
+  padding: 0 clamp(1.25rem, 2.4vw, 2.25rem);
+  font-family: var(--display);
+  font-size: 1.875rem;
+  font-weight: 400;
+}
+
+/* Selama papan nama besar terlihat cukup huruf depannya. */
+.flap-brand > span {
   display: flex;
 }
 
-.header-links a {
-  display: block;
-  font-size: 1.1875rem;
-  font-stretch: 108%;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+.flap-brand i {
+  overflow: hidden;
+  max-width: 0;
+  font-style: normal;
+  transition: max-width 420ms cubic-bezier(0.3, 0.9, 0.3, 1);
 }
 
-.header-links span {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 1.125rem;
-  transform-origin: 50% 0;
+.flap-brand.is-open i {
+  max-width: 7rem;
 }
 
-.header-links a:not([aria-current]):hover span {
-  background: #1d4fb8;
+.flap-rak {
+  --flap: var(--wall);
+  --on-flap: var(--on-wall);
 }
 
-/* Bagian yang sedang dibaca: platnya jatuh melewati balok. */
-.header-links [aria-current] span {
-  height: calc(100% + 0.875rem);
-  background: #fff;
-  box-shadow: 0.3125rem 0.3125rem 0 rgb(14 23 38 / 35%);
-  color: #0e1726;
-  animation: plate-drop 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+.flap-karya {
+  --flap: var(--gloss);
+  --on-flap: #fff;
 }
 
-.header-links [aria-current]:focus-visible {
-  outline-color: #d02a16;
+.flap-cara-kerja {
+  --flap: var(--blush);
+  --on-flap: var(--on-blush);
 }
 
-@keyframes plate-drop {
-  from {
-    height: 100%;
-  }
+.flap-harga {
+  --flap: var(--sun);
+  --on-flap: var(--on-sun);
 }
 
-.header-chat {
-  display: flex;
-  align-items: center;
-  padding: 0 1.5rem;
-  background: #d02a16;
-  font-size: 1.1875rem;
-  font-stretch: 108%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.flap-tanya {
+  --flap: var(--ice);
+  --on-flap: var(--on-ice);
 }
 
-.header-chat:hover {
-  background: #ffcb1f;
-  color: #0e1726;
+.flap-nota {
+  --flap: var(--brick);
+  --on-flap: #fff;
 }
 
-/* Saklar dinding: menekan sisi yang menonjol mematikan lampu toko. */
-.light-switch {
-  align-self: center;
-  flex: none;
-  margin: 0 1.125rem;
-  width: 2.25rem;
-  height: 2.75rem;
-  padding: 0.375rem;
-  background: #fff;
-}
-
-.light-switch span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(#dfe7ec 0 50%, #fff 50%);
-  box-shadow: inset 0 0 0 1.5px #0e1726;
-}
-
-.light-switch[aria-checked='false'] span {
-  background: linear-gradient(#fff 50%, #aebac5 50%);
-}
-
-.menu-button {
+.flap-short {
   display: none;
 }
 
-.menu {
-  border: 0;
+.flap-count {
+  display: grid;
+  min-width: 1.625rem;
+  height: 1.625rem;
+  padding: 0 0.375rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #0e1726;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  place-items: center;
+  animation: count-pop 420ms cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
-@media (max-width: 1100px) {
-  .header-links span {
-    padding: 0 0.75rem;
-  }
-
-  .header-chat {
-    padding: 0 1rem;
+@keyframes count-pop {
+  from {
+    scale: 1.7;
   }
 }
 
+@media (hover: hover) and (min-width: 901px) {
+  .flap:hover::before {
+    inset: 0 0 -1.25rem;
+  }
+
+  .flap:hover > * {
+    translate: 0 0.1875rem;
+  }
+}
+
+/* Bagian yang sedang dibaca: lidahnya turun paling panjang. */
+.flap[aria-current]::before {
+  inset: 0 0 -1.875rem;
+}
+
+.flap[aria-current] > * {
+  translate: 0 0.5rem;
+}
+
+/* Di HP awning-nya pindah ke bawah, dalam jangkauan jempol. */
 @media (max-width: 900px) {
-  .brand span {
-    padding: 0.625rem 0.875rem 0.875rem;
-    font-size: 1.875rem;
+  .canopy {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(3.25rem + env(safe-area-inset-bottom));
+    filter: drop-shadow(0 -0.25rem 0 rgb(14 23 38 / 20%));
   }
 
-  .header-links,
-  .header-chat {
+  .flap {
+    --scallop: 1.75rem;
+    flex: 1 1 auto;
+    gap: 0.25rem;
+    min-width: 3rem;
+    padding: 0 0.25rem env(safe-area-inset-bottom);
+    font-size: 0.875rem;
+  }
+
+  .flap::before {
+    inset: -0.375rem 0 0;
+    transform: scaleY(-1);
+  }
+
+  .flap[aria-current]::before {
+    inset: -1rem 0 0;
+  }
+
+  .flap[aria-current] > * {
+    translate: 0 -0.25rem;
+  }
+
+  .flap-brand,
+  .flap-long {
     display: none;
   }
 
-  .menu-button {
+  .flap-short {
     display: block;
-    min-width: 6rem;
-    margin-right: calc(var(--gutter) * -1);
-    padding: 0 1.25rem;
-    background: #d02a16;
-    font-size: 1.1875rem;
-    font-stretch: 108%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
   }
 
-  .menu:popover-open {
-    position: fixed;
-    inset: var(--bar) 0 0;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: auto;
-    padding: 0;
-    background: #0e1726;
-    color: #fff;
-  }
-
-  .menu a {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    min-height: 3.5rem;
-    padding: 0 var(--gutter);
-    border-bottom: 2px solid rgb(255 255 255 / 22%);
-    font-size: clamp(2.25rem, 11.5vw, 3.5rem);
-    font-stretch: 112%;
-    font-weight: 850;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    animation: menu-in 340ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
-  }
-
-  .menu a:nth-child(2) {
-    animation-delay: 35ms;
-  }
-
-  .menu a:nth-child(3) {
-    animation-delay: 70ms;
-  }
-
-  .menu a:nth-child(4) {
-    animation-delay: 105ms;
-  }
-
-  .menu a:nth-child(5) {
-    animation-delay: 140ms;
-  }
-
-  .menu a:nth-child(6) {
-    animation-delay: 175ms;
-  }
-
-  .menu a:active,
-  .menu [aria-current] {
-    background: #ffcb1f;
-    color: #0e1726;
-  }
-
-  .menu [aria-current]:focus-visible {
-    outline-color: #0e1726;
-  }
-
-  .menu .menu-chat {
-    border: 0;
-    background: #d02a16;
-    color: #fff;
-  }
-}
-
-@keyframes menu-in {
-  from {
-    transform: translateX(-100%);
+  .flap-count {
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.8125rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu a,
-  .header-links [aria-current] span {
+  .flap-count {
     animation: none;
   }
 }

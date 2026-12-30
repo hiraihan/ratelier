@@ -45,7 +45,7 @@
   right: 0.25rem;
   width: 1.25rem;
   height: 0.25rem;
-  background: var(--stripe);
+  background: var(--marker);
   content: '';
   transition: rotate 220ms ease;
 }

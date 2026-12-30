@@ -1,21 +1,21 @@
 import { useRef } from 'react';
-import { PARTS, PLANS, RAILS } from '../data/site';
+import { PARTS, PLANS } from '../data/site';
 import { useHangIn, useSwing } from '../lib/swing';
 import Part from '../parts/Part';
 import './Rack.css';
 
-const partOf = (id) => PARTS.find((part) => part.id === id);
-const planOf = (part) => PLANS.find((plan) => plan.id === part.plan);
+/** Satu rak per paket, dari yang paling ringan. */
+const SHELVES = PLANS.map((plan) => ({ plan, parts: PARTS.filter((part) => part.plan === plan.id) }));
 
-function Peg({ id, index, taken, sample, register, onToggle, onGrab }) {
-  const part = partOf(id);
+function Peg({ part, index, taken, sample, register, onToggle, onGrab }) {
+  const { id, label } = part;
   const bodyRef = useRef(null);
   const artRef = useRef(null);
   const swing = useSwing(bodyRef);
   useHangIn(bodyRef, swing, index % 2 ? 55 : -55, index * 45);
 
   return (
-    <li className={`peg peg-${part.plan}${taken ? ' is-taken' : ''}`}>
+    <li className={`peg${taken ? ' is-taken' : ''}`}>
       <button
         type="button"
         aria-pressed={taken}
@@ -37,8 +37,8 @@ function Peg({ id, index, taken, sample, register, onToggle, onGrab }) {
           </span>
         </span>
         <span className="peg-label">
-          {part.label}
-          <small>{taken ? 'Terpasang' : `Paket ${planOf(part).name}`}</small>
+          {label}
+          {taken && <small>Terpasang</small>}
         </span>
       </button>
     </li>
@@ -58,23 +58,31 @@ export default function Rack({ chosen, sample, pegs, onToggle, onGrab }) {
 
   return (
     <div className="rack" onScroll={handleScroll}>
-      {RAILS.map((rail, row) => (
-        <ul key={rail.join()} aria-label={`Rak ${row + 1}`}>
-          {rail.map((id, column) => (
-            <Peg
-              key={id}
-              id={id}
-              index={row * 4 + column}
-              taken={chosen.includes(id)}
-              sample={sample}
-              register={(key, value) => {
-                pegs.current[key] = value;
-              }}
-              onToggle={onToggle}
-              onGrab={onGrab}
-            />
-          ))}
-        </ul>
+      {SHELVES.map(({ plan, parts }) => (
+        <div key={plan.id} className="shelf">
+          <h3 id={`rak-${plan.id}`}>
+            {plan.name}
+            <span>
+              {plan.price}, {plan.time}
+            </span>
+          </h3>
+          <ul aria-labelledby={`rak-${plan.id}`}>
+            {parts.map((part, index) => (
+              <Peg
+                key={part.id}
+                part={part}
+                index={index}
+                taken={chosen.includes(part.id)}
+                sample={sample}
+                register={(key, value) => {
+                  pegs.current[key] = value;
+                }}
+                onToggle={onToggle}
+                onGrab={onGrab}
+              />
+            ))}
+          </ul>
+        </div>
       ))}
     </div>
   );

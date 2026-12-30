@@ -27,7 +27,7 @@
 }
 
 .tins label:has(:focus-visible) {
-  outline: 3px solid var(--stripe);
+  outline: 3px solid var(--steel);
   outline-offset: 2px;
 }
 

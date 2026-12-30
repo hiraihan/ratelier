@@ -1,6 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
 import Header from './components/Header';
-import OrderBar from './components/OrderBar';
 import { FIRST_PARTS } from './data/site';
 import { PAINTS, TRADES } from './data/trades';
 import { planFor, sampleAddress } from './lib/order';
@@ -37,10 +36,10 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#rak">
+      <a className="skip" href="#depan">
         Langsung ke isi
       </a>
-      <Header />
+      <Header count={chosen.length} />
       <main>
         <Builder
           chosen={chosen}
@@ -59,7 +58,6 @@ export default function App() {
         <Questions />
         <Nota chosen={chosen} name={name} setName={setName} link={link} />
       </main>
-      <OrderBar plan={plan} />
       <Preview
         dialogRef={preview.dialogRef}
         open={preview.open}

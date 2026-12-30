@@ -1,26 +1,53 @@
 .rack {
   display: grid;
-  gap: 1.75rem;
+  gap: 4rem;
 }
 
-.rack ul {
-  position: relative;
+/* Label harga di tepi rak. */
+.shelf h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.shelf h3 span {
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.shelf ul {
+  --gap: clamp(1.75rem, 3vw, 3rem);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 clamp(1rem, 2.2vw, 2rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem var(--gap);
   padding: 0;
   list-style: none;
 }
 
-/* Rel besi yang menembus tepi kiri layar. */
-.rack ul::before {
+.peg {
+  position: relative;
+}
+
+/* Rel besi, disambung dari satu gantungan ke gantungan berikutnya dan menembus tepi kiri layar. */
+.peg::before {
   position: absolute;
   top: 0;
   right: 0;
-  left: -50vw;
+  left: calc(var(--gap) * -1);
   height: 0.5rem;
   background: var(--steel);
   content: '';
+}
+
+.peg:nth-child(3n + 1)::before {
+  left: -50vw;
 }
 
 .peg button {
@@ -48,14 +75,6 @@
   border: 0.1875rem solid var(--steel);
   border-radius: 50%;
   background: #fff;
-}
-
-.peg-professional .peg-hook {
-  background: #ffcb1f;
-}
-
-.peg-enterprise .peg-hook {
-  background: #e5341f;
 }
 
 .peg-place {
@@ -104,8 +123,8 @@
 
 .peg-label {
   display: block;
-  margin-top: 0.875rem;
-  font-size: 0.9375rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.2;
 }
@@ -113,14 +132,15 @@
 .peg-label small {
   display: block;
   margin-top: 0.125rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 450;
 }
 
+/* Di HP semua rak berjajar dalam satu baris yang digeser. */
 @media (max-width: 900px) {
   .rack {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
     margin-inline: calc(var(--gutter) * -1);
     padding: 0 var(--gutter) 0.5rem;
     overflow-x: auto;
@@ -132,14 +152,21 @@
     display: none;
   }
 
-  .rack ul {
-    display: flex;
+  .shelf {
     flex: none;
-    gap: 1.25rem;
   }
 
-  .rack ul::before {
-    right: -50vw;
+  .shelf h3 {
+    font-size: 1.375rem;
+  }
+
+  .shelf h3 span {
+    font-size: 0.9375rem;
+  }
+
+  .shelf ul {
+    --gap: 1.25rem;
+    display: flex;
   }
 
   .peg {
@@ -147,7 +174,31 @@
     width: 9.75rem;
   }
 
+  .peg:nth-child(n)::before {
+    left: calc(var(--gap) * -1);
+  }
+
+  .shelf:first-child .peg:first-child::before {
+    left: -50vw;
+  }
+
+  .shelf:last-child .peg:last-child::before {
+    right: -50vw;
+  }
+
+  .shelf + .shelf .peg:first-child::before {
+    left: -1.5rem;
+  }
+
   .peg button {
     cursor: pointer;
+  }
+
+  .peg-label {
+    font-size: 0.9375rem;
+  }
+
+  .peg-label small {
+    font-size: 0.8125rem;
   }
 }

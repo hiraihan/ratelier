@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { FIRST_PARTS, HOURS, PARTS, PLANS, PROJECTS, RAILS } from '../src/data/site.js';
+import { FIRST_PARTS, HOURS, PARTS, PLANS, PROJECTS } from '../src/data/site.js';
 import { PAINTS, TRADES } from '../src/data/trades.js';
 import { packSample, readSample } from '../src/lib/share.js';
 import { chatLink, inSentence, nextOpening, openStatus, orderMessage, planFor, sampleAddress, togglePart } from '../src/lib/order.js';
 
-test('setiap bagian tergantung tepat sekali di rak', () => {
-  assert.deepEqual(RAILS.flat().sort(), PARTS.map((part) => part.id).sort());
+test('setiap bagian punya rak, dan tidak ada rak yang kosong', () => {
+  assert.deepEqual(new Set(PARTS.map((part) => part.plan)), new Set(PLANS.map((plan) => plan.id)));
 });
 
 test('paket mengikuti bagian yang paling berat', () => {
