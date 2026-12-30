@@ -1,0 +1,58 @@
+.tins {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 0.4375rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 0.375rem solid var(--steel);
+}
+
+.tins label {
+  position: relative;
+  flex: 1;
+  max-width: 2.125rem;
+  cursor: pointer;
+}
+
+.tins svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+
+.tins label:hover svg {
+  transform: rotate(-4deg);
+}
+
+.tins label:has(:focus-visible) {
+  outline: 3px solid var(--stripe);
+  outline-offset: 2px;
+}
+
+.tin-body {
+  fill: #fff;
+  stroke: #0e1726;
+  stroke-width: 1.4;
+}
+
+.tin-paint {
+  fill: var(--front);
+  stroke: #0e1726;
+  stroke-width: 1.4;
+}
+
+.tin-brush {
+  fill: var(--steel);
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition:
+    opacity 120ms,
+    transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.tins input:checked + svg .tin-brush {
+  opacity: 1;
+  transform: none;
+}

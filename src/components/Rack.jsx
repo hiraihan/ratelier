@@ -7,7 +7,7 @@ import './Rack.css';
 const partOf = (id) => PARTS.find((part) => part.id === id);
 const planOf = (part) => PLANS.find((plan) => plan.id === part.plan);
 
-function Peg({ id, index, taken, name, address, register, onToggle, onGrab }) {
+function Peg({ id, index, taken, sample, register, onToggle, onGrab }) {
   const part = partOf(id);
   const bodyRef = useRef(null);
   const artRef = useRef(null);
@@ -26,26 +26,26 @@ function Peg({ id, index, taken, name, address, register, onToggle, onGrab }) {
       >
         <span className="peg-hook" aria-hidden="true" />
         <span className="peg-place">
-          <Part id={id} name={name} address={address} shade />
+          <Part id={id} sample={sample} shade />
           <span className="peg-body" ref={bodyRef}>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path d="M50 0 6 100M50 0l44 100" />
             </svg>
             <span className="peg-art" ref={artRef}>
-              <Part id={id} name={name} address={address} />
+              <Part id={id} sample={sample} />
             </span>
           </span>
         </span>
         <span className="peg-label">
           {part.label}
-          <small>{taken ? 'Terpasang' : planOf(part).name}</small>
+          <small>{taken ? 'Terpasang' : `Paket ${planOf(part).name}`}</small>
         </span>
       </button>
     </li>
   );
 }
 
-export default function Rack({ chosen, name, address, pegs, onToggle, onGrab }) {
+export default function Rack({ chosen, sample, pegs, onToggle, onGrab }) {
   const scrolled = useRef(0);
 
   // Menggeser rak di HP membuat isinya ikut berayun.
@@ -66,8 +66,7 @@ export default function Rack({ chosen, name, address, pegs, onToggle, onGrab }) 
               id={id}
               index={row * 4 + column}
               taken={chosen.includes(id)}
-              name={name}
-              address={address}
+              sample={sample}
               register={(key, value) => {
                 pegs.current[key] = value;
               }}

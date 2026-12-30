@@ -1,0 +1,52 @@
+/* Tiga warna per barang; latar di belakangnya menentukan pasangannya. */
+.good {
+  --g1: var(--accent);
+  --g2: var(--front);
+  --g3: #0e1726;
+  overflow: visible;
+}
+
+.on-action .good {
+  --g1: #fff;
+}
+
+.on-accent .good {
+  --g1: var(--front);
+  --g2: #fff;
+  --g3: #9ad6ef;
+}
+
+.on-ice .good {
+  --g1: #0e1726;
+  --g3: var(--accent);
+}
+
+.g1 {
+  fill: var(--g1);
+}
+
+.g2 {
+  fill: var(--g2);
+}
+
+.g3 {
+  fill: var(--g3);
+}
+
+.s1,
+.s2,
+.s3 {
+  fill: none;
+  stroke: var(--g1);
+  stroke-width: 0.75;
+}
+
+.s2 {
+  stroke: var(--g2);
+  stroke-width: 0.45;
+}
+
+.s3 {
+  stroke: var(--g3);
+  stroke-width: 0.5;
+}

@@ -3,6 +3,7 @@
 Situs satu halaman untuk Ratelier, dibuat dengan React dan Vite.
 
 Pengunjung mengambil bagian website dari rak, melihat halamannya tersusun, lalu mengirim notanya lewat WhatsApp.
+Halaman contohnya mengikuti jenis usaha dan cat yang dipilih, bisa dibuka penuh dan dicoba, dan bisa dibagikan sebagai tautan.
 
 ## Menjalankan
 
@@ -17,4 +18,6 @@ npm run build    # hasil jadi di dist/
 
 Semuanya ada di `src/data/site.js`: nomor WhatsApp, bagian di rak, harga paket, karya, tanya jawab, dan jam buka. Gambar karya disimpan di `public/portfolio/`.
 
-Warna dinding, termasuk versi "lampu dimatikan", ada di awal `src/index.css`.
+Contoh tiap jenis usaha (kedai, toko baju, laundry, bengkel, salon) ada di `src/data/trades.js`. Gambar barangnya di `src/parts/Good.jsx`.
+
+Warna dinding, termasuk versi "lampu dimatikan", dan lima warna cat contoh ada di awal `src/index.css`.

@@ -24,7 +24,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: clamp(24rem, calc(100svh - 21rem), 36rem);
+  height: clamp(21rem, calc(100svh - 26rem), 34rem);
   overflow: hidden auto;
   scrollbar-width: thin;
   scrollbar-color: #8c9aa8 #fff;
@@ -104,9 +104,70 @@
   pointer-events: none;
 }
 
-.sketch-view {
-  max-height: 25rem;
+/* Cat yang dituang saat warnanya diganti. */
+.pour {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
   overflow: hidden;
+  pointer-events: none;
+}
+
+.pour svg {
+  display: block;
+  width: 100%;
+  height: 130%;
+  transform: translateY(-100%);
+}
+
+.sketch-view {
+  position: relative;
+  max-height: 25rem;
+  overflow: clip;
+  view-timeline: --bangun block;
+}
+
+/* Tahap development: halaman jadi naik menutupi gambarnya, mengikuti guliran. */
+.is-rising {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 calc(100% - var(--done, 55%)) 0);
+}
+
+.is-rising::after {
+  position: absolute;
+  top: calc(var(--done, 55%) - 0.25rem);
+  right: 0;
+  left: 0;
+  height: 0.25rem;
+  background: #e5341f;
+  content: '';
+}
+
+@property --done {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 55%;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .is-rising {
+      animation: rise linear both;
+      animation-timeline: --bangun;
+      animation-range: entry 90% cover 62%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    --done: 4%;
+  }
+
+  to {
+    --done: 88%;
+  }
 }
 
 /* Tahap gambar: benda yang sama, tinggal garisnya. */

@@ -18,8 +18,8 @@ export default function OrderBar({ plan }) {
   return (
     <aside aria-label="Pesanan Anda" hidden={!visible}>
       <a className="order-bar" href="#nota">
-        <span>{plan ? `${plan.name}, ${plan.price}` : 'Halaman masih kosong'}</span>
-        <b>Isi nota</b>
+        <span>{plan ? `Paket ${plan.name}: ${plan.price}` : 'Belum ada yang dipilih'}</span>
+        <b>Pesan</b>
       </a>
     </aside>
   );

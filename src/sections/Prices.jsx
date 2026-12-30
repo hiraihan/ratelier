@@ -27,7 +27,7 @@ export default function Prices({ plan, onPick }) {
               <div className="price-detail">
                 <p className="price-fit">
                   {item.fit}
-                  {fits && <em>Cocok untuk halaman yang Anda susun.</em>}
+                  {fits && <em>Ini paket untuk isi yang Anda pilih.</em>}
                 </p>
                 <ul>
                   {item.includes.map((line) => (
@@ -55,7 +55,7 @@ export default function Prices({ plan, onPick }) {
             </article>
           );
         })}
-        <p className="prices-foot">Harga bisa disesuaikan dengan isi website. Angka pastinya ada di proposal setelah konsultasi.</p>
+        <p className="prices-foot">Harga bisa disesuaikan. Angka akhirnya tertulis di proposal, sebelum pengerjaan dimulai.</p>
       </div>
     </section>
   );

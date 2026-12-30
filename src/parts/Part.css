@@ -29,6 +29,10 @@
   flex: none;
 }
 
+.art .accent {
+  fill: var(--accent);
+}
+
 /* Bayangan cat di dinding: siluet yang sama, tanpa isi. */
 .art.is-shade {
   background: var(--shade);
@@ -66,7 +70,7 @@
   align-items: center;
   height: 20em;
   padding-top: 1.6em;
-  background: #ffcb1f;
+  background: var(--front);
 }
 
 .art-depan b {
@@ -97,13 +101,13 @@
   width: 32em;
   height: 4em;
   margin: 1em 0 -0.7em;
-  background: repeating-linear-gradient(90deg, #e5341f 0 4em, #fff 4em 8em);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4em, #fff 4em 8em);
   -webkit-mask: linear-gradient(#000 0 0) top / 100% 2.3em no-repeat, radial-gradient(circle at 2em 0, #000 1.95em, #0000 2em) 0 2em / 4em 2em repeat-x;
   mask: linear-gradient(#000 0 0) top / 100% 2.3em no-repeat, radial-gradient(circle at 2em 0, #000 1.95em, #0000 2em) 0 2em / 4em 2em repeat-x;
   z-index: 1;
 }
 
-.art-depan svg {
+.art-depan > svg {
   width: 36em;
   height: 10.4em;
   margin-top: auto;
@@ -112,7 +116,7 @@
 .art-gerak {
   height: 4.6em;
   overflow: hidden;
-  background: #d02a16;
+  background: var(--accent);
   color: #fff;
 }
 
@@ -185,8 +189,20 @@
   height: 11.6em;
 }
 
-.art-galeri svg {
+.art-galeri > svg {
   width: 100%;
+}
+
+.on-action .tile {
+  fill: var(--action);
+}
+
+.on-accent .tile {
+  fill: var(--accent);
+}
+
+.on-ice .tile {
+  fill: #cfe9f7;
 }
 
 .art-login {
@@ -195,7 +211,7 @@
   justify-content: center;
   height: 15em;
   padding: 0 6em;
-  background: #9ad6ef;
+  background: color-mix(in srgb, var(--front) 40%, #fff);
 }
 
 .art-login b {
@@ -212,7 +228,7 @@
 }
 
 .art-login u {
-  background: #1d4fb8;
+  background: var(--action);
   color: #fff;
   font-weight: 650;
   text-align: center;
@@ -247,7 +263,7 @@
 
 .art-bayar u {
   padding: 0.45em 0.9em;
-  background: #ffcb1f;
+  background: var(--front);
   color: #0e1726;
   font-size: 1.5em;
   font-weight: 700;
@@ -278,11 +294,11 @@
 
 .art-dasbor span i {
   flex: 1;
-  background: #1d4fb8;
+  background: var(--action);
 }
 
 .art-dasbor span i:nth-child(6) {
-  background: #e5341f;
+  background: var(--accent);
 }
 
 .art-dasbor u {
@@ -352,7 +368,7 @@
 
 .art-seo b {
   overflow: hidden;
-  color: #1d4fb8;
+  color: var(--action);
   font-size: 1.7em;
   font-weight: 600;
   text-overflow: ellipsis;

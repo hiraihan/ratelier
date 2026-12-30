@@ -4,15 +4,15 @@ import Hanger from './Hanger';
 import './Page.css';
 
 /** Halaman contoh yang tergantung di sebelah rak. Mengeklik bagiannya mengembalikannya ke rak. */
-export default function Page({ chosen, name, address, slots, viewRef, frameRef, swing, bodyRef, waiting, onRemove }) {
+export default function Page({ chosen, sample, slots, viewRef, frameRef, swing, bodyRef, waiting, onRemove }) {
   return (
     <Hanger className={`page${waiting ? ' is-waiting' : ''}`} nudge={14} swing={swing} bodyRef={bodyRef}>
       <div className="page-frame" ref={frameRef}>
-        <p className="page-bar">{address}</p>
+        <p className="page-bar">{sample.address}</p>
         <div className="page-view" ref={viewRef} tabIndex={0} role="group" aria-label="Halaman contoh">
           {chosen.length < 4 && (
             <p className="page-empty">
-              {chosen.length ? 'Masih ada tempat. Ambil lagi dari rak.' : 'Masih kosong. Ambil satu bagian dari rak.'}
+              {chosen.length ? 'Klik bagian lain di rak untuk menambah.' : 'Halamannya masih kosong. Klik salah satu bagian di rak.'}
             </p>
           )}
           {PARTS.filter((part) => chosen.includes(part.id)).map((part) => (
@@ -25,8 +25,8 @@ export default function Page({ chosen, name, address, slots, viewRef, frameRef, 
               }}
               onClick={() => onRemove(part.id)}
             >
-              <Part id={part.id} name={name} address={address} />
-              <span className="slot-label">Lepas {part.label}</span>
+              <Part id={part.id} sample={sample} />
+              <span className="slot-label">Hapus {part.label}</span>
             </button>
           ))}
         </div>
@@ -36,19 +36,22 @@ export default function Page({ chosen, name, address, slots, viewRef, frameRef, 
 }
 
 /** Halaman yang sama pada satu tahap pengerjaan, tanpa interaksi. */
-export function PageSketch({ chosen, name, address, stage }) {
+export function PageSketch({ chosen, sample, stage }) {
   const parts = PARTS.filter((part) => chosen.includes(part.id));
-  const built = stage === 'development' ? Math.ceil(parts.length / 2) : parts.length;
+  const layer = (kind) => (
+    <div className={kind}>
+      {parts.map((part) => (
+        <Part key={part.id} id={part.id} sample={sample} />
+      ))}
+    </div>
+  );
 
   return (
     <div className="page-frame sketch" aria-hidden="true">
-      <p className="page-bar">{stage === 'tayang' ? address : 'belum tayang'}</p>
+      <p className="page-bar">{stage === 'tayang' ? sample.address : 'belum tayang'}</p>
       <div className="sketch-view">
-        {parts.map((part, index) => (
-          <div key={part.id} className={stage === 'desain' || index >= built ? 'is-draft' : ''}>
-            <Part id={part.id} name={name} address={address} />
-          </div>
-        ))}
+        {stage !== 'tayang' && layer('is-draft')}
+        {stage !== 'desain' && layer(stage === 'development' ? 'is-rising' : '')}
       </div>
     </div>
   );

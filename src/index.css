@@ -8,6 +8,7 @@
   --on-wall: #0e1726;
   --gloss: #1d4fb8;
   --gloss-shade: #143c92;
+  --on-gloss-soft: #cfe0ff;
   --stripe: #e5341f;
   --ice: #eaf5fb;
   --ice-shade: #c0dcea;
@@ -20,6 +21,7 @@
 
   --hand: 'Nanum Pen Script', 'Segoe Print', 'Bradley Hand', cursive;
   --gutter: clamp(1.25rem, 3.4vw, 3rem);
+  --bar: 4rem;
 }
 
 /* Lampu dimatikan: toko yang sama di malam hari. */
@@ -40,6 +42,38 @@
   --pen: #ffd95c;
 }
 
+/* Lima kaleng cat untuk halaman contoh: dinding depan, aksen, dan tombol. */
+:root,
+[data-cat='kuning'] {
+  --front: #ffcb1f;
+  --accent: #d02a16;
+  --action: #1d4fb8;
+}
+
+[data-cat='merah'] {
+  --front: #ef4b35;
+  --accent: #0e1726;
+  --action: #1d4fb8;
+}
+
+[data-cat='hijau'] {
+  --front: #5cbf87;
+  --accent: #0f5f38;
+  --action: #c4240f;
+}
+
+[data-cat='biru'] {
+  --front: #6ab8ea;
+  --accent: #1d4fb8;
+  --action: #c4240f;
+}
+
+[data-cat='jambon'] {
+  --front: #ffb0c8;
+  --accent: #a81f55;
+  --action: #1b3f9c;
+}
+
 *,
 *::before,
 *::after {
@@ -49,6 +83,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -97,6 +132,14 @@ button {
   outline-color: #fff;
 }
 
+.hidden-text {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
 .wrap {
   width: 100%;
   max-width: 90rem;
@@ -128,5 +171,11 @@ button {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --bar: 3.5rem;
   }
 }

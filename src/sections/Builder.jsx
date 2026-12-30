@@ -2,8 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Page from '../components/Page';
 import Rack from '../components/Rack';
+import Tins from '../components/Tins';
+import { TRADES } from '../data/trades';
 import { planFor, togglePart } from '../lib/order';
 import { fly, lift } from '../lib/flight';
+import { pour } from '../lib/pour';
+import { NAME_LIMIT } from '../lib/share';
 import { prefersStill, useSwing } from '../lib/swing';
 import './Builder.css';
 
@@ -12,7 +16,7 @@ const DRAG_START = 7;
 const inside = (rect, x, y) =>
   x > rect.left - 40 && x < rect.right + 40 && y > rect.top - 40 && y < rect.bottom + 40;
 
-export default function Builder({ chosen, setChosen, name, setName, shopName, address }) {
+export default function Builder({ chosen, setChosen, name, setName, sample, setTrade, paint, setPaint, onPreview }) {
   const pegs = useRef({});
   const slots = useRef({});
   const viewRef = useRef(null);
@@ -60,6 +64,21 @@ export default function Builder({ chosen, setChosen, name, setName, shopName, ad
     } else {
       fly(id, peg.art.firstElementChild, start, peg.art, () => peg.swing.kick(95));
     }
+  };
+
+  /** Semua yang tergantung ikut goyang saat isinya diganti. */
+  const chooseTrade = (id) => {
+    setTrade(id);
+    Object.values(pegs.current).forEach((peg, index) => peg?.swing.kick(index % 2 ? 64 : -64));
+    pageSwing.kick(12);
+  };
+
+  const choosePaint = (id, onCover) => {
+    const probe = document.querySelector(`.tins [data-cat="${id}"]`);
+    pour(frameRef.current, getComputedStyle(probe).getPropertyValue('--front'), () => {
+      setPaint(id);
+      onCover();
+    });
   };
 
   const toggle = (id) => {
@@ -146,20 +165,34 @@ export default function Builder({ chosen, setChosen, name, setName, shopName, ad
       <div className="wrap builder-grid">
         <div className="builder-intro">
           <h1 id="builder-title">
-            <span>Pilih isinya. </span>
-            <span>Kami buatkan websitenya.</span>
+            <span>Website untuk usaha Anda, </span>
+            <span>mulai Rp800.000</span>
           </h1>
           <p>
-            Ratelier membuat landing page, company profile, dan aplikasi web tanpa template. Satu halaman mulai
-            Rp800.000, jadi dalam 1–3 hari.
+            Pilih bagian yang Anda perlukan dari rak ini, nanti kelihatan harga dan lama pengerjaannya.
           </p>
+          <fieldset className="trades">
+            <legend>Jenis usaha</legend>
+            {TRADES.map((trade) => (
+              <label key={trade.id}>
+                <input
+                  type="radio"
+                  name="usaha"
+                  value={trade.id}
+                  checked={sample.trade.id === trade.id}
+                  onChange={() => chooseTrade(trade.id)}
+                />
+                <span>{trade.label}</span>
+              </label>
+            ))}
+          </fieldset>
           <label className="builder-name">
-            <span>Nama usaha Anda</span>
+            <span>Nama usaha</span>
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Toko Anda"
-              maxLength={28}
+              placeholder={sample.trade.shop}
+              maxLength={NAME_LIMIT}
               autoComplete="organization"
             />
           </label>
@@ -168,8 +201,7 @@ export default function Builder({ chosen, setChosen, name, setName, shopName, ad
         <div className="builder-rack">
           <Rack
             chosen={chosen}
-            name={shopName}
-            address={address}
+            sample={sample}
             pegs={pegs}
             onToggle={toggle}
             onGrab={grab}
@@ -179,8 +211,7 @@ export default function Builder({ chosen, setChosen, name, setName, shopName, ad
         <div className="builder-page">
           <Page
             chosen={chosen}
-            name={shopName}
-            address={address}
+            sample={sample}
             slots={slots}
             viewRef={viewRef}
             frameRef={frameRef}
@@ -189,12 +220,23 @@ export default function Builder({ chosen, setChosen, name, setName, shopName, ad
             waiting={waiting}
             onRemove={(id) => move(id)}
           />
+          <div className="page-tools">
+            <Tins paint={paint} onPick={choosePaint} />
+            <button
+              type="button"
+              className="try"
+              disabled={!plan}
+              onClick={() => onPreview(frameRef.current)}
+            >
+              Coba websitenya
+            </button>
+          </div>
           <a className="price-tag" href="#nota">
             <span className="price-tag-text" aria-live="polite">
-              <b>{plan ? plan.price : 'Belum ada isi'}</b>
-              <span>{plan ? `${plan.name}, jadi ${plan.time}` : 'Ambil satu bagian dulu'}</span>
+              <b>{plan ? plan.price : 'Belum ada harga'}</b>
+              <span>{plan ? `Paket ${plan.name}, ${plan.time}` : 'Pilih bagiannya dulu'}</span>
             </span>
-            <span className="price-tag-go">Isi nota</span>
+            <span className="price-tag-go">Pesan</span>
           </a>
         </div>
       </div>

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import ShareButton from '../components/ShareButton';
 import { HOURS, PARTS } from '../data/site';
-import { chatLink, HELLO, openStatus, orderMessage, planFor } from '../lib/order';
+import { chatLink, HELLO, nextOpening, openStatus, orderMessage, planFor } from '../lib/order';
+import { NAME_LIMIT } from '../lib/share';
+import { tearOff } from '../lib/tear';
 import './Nota.css';
 
 const today = () =>
@@ -9,30 +12,34 @@ const today = () =>
   );
 
 function OpenNow() {
-  const [open, setOpen] = useState(() => openStatus(HOURS));
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    const timer = window.setInterval(() => setOpen(openStatus(HOURS)), 60_000);
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
     <p className="nota-open">
-      {open ? 'Kami sedang buka. Biasanya dibalas dalam 1–2 jam.' : 'Kami sedang tutup. Pesan Anda dibalas saat buka lagi.'}
+      {openStatus(HOURS, now)
+        ? 'Kami sedang buka dan biasanya membalas dalam 1–2 jam.'
+        : `Sekarang kami tutup. Buka lagi ${nextOpening(HOURS, now)}.`}
     </p>
   );
 }
 
-export default function Nota({ chosen, name, setName }) {
+export default function Nota({ chosen, name, setName, link }) {
   const [note, setNote] = useState('');
   const [status, setStatus] = useState('idle');
   const nameRef = useRef(null);
+  const sheetRef = useRef(null);
+  const copied = status === 'copy';
   const plan = planFor(chosen);
   const parts = PARTS.filter((part) => chosen.includes(part.id));
 
   const send = (event) => {
     if (name.trim()) {
-      setStatus('sent');
+      tearOff(sheetRef.current, () => setStatus('copy'));
       return;
     }
     event.preventDefault();
@@ -44,7 +51,11 @@ export default function Nota({ chosen, name, setName }) {
     <section id="nota" className="nota-section" aria-labelledby="nota-title">
       <div className="wrap nota-grid">
         <div className="nota-side">
-          <h2 id="nota-title">Kirim notanya, kita bahas di WhatsApp</h2>
+          <h2 id="nota-title">Pesan lewat WhatsApp</h2>
+          <p>
+            Nota ini sudah terisi dengan bagian yang Anda pilih. Setelah tombolnya ditekan, isinya terbuka sebagai pesan di
+            WhatsApp.
+          </p>
           <OpenNow />
           <dl>
             <div>
@@ -57,16 +68,21 @@ export default function Nota({ chosen, name, setName }) {
             </div>
           </dl>
           <p>
-            Belum tahu isinya?{' '}
+            Kalau belum tahu butuh apa,{' '}
             <a href={chatLink(HELLO)} target="_blank" rel="noopener noreferrer">
-              Langsung chat saja
+              chat kami dulu
             </a>
-            , konsultasinya gratis.
+            . Konsultasinya gratis.
           </p>
         </div>
 
         <div className="nota-stack">
-          <form className="nota" onSubmit={(event) => event.preventDefault()}>
+          <form ref={sheetRef} className={`nota${copied ? ' is-copy' : ''}`} onSubmit={(event) => event.preventDefault()}>
+            {copied && (
+              <p className="nota-stamp" aria-hidden="true">
+                Salinan Anda
+              </p>
+            )}
             <header>
               <p className="nota-brand">Ratelier</p>
               <p>Pembuatan website dan aplikasi web</p>
@@ -82,7 +98,7 @@ export default function Nota({ chosen, name, setName }) {
                   setName(event.target.value);
                   setStatus('idle');
                 }}
-                maxLength={28}
+                maxLength={NAME_LIMIT}
                 autoComplete="organization"
                 aria-invalid={status === 'unnamed'}
                 aria-describedby={status === 'unnamed' ? 'nota-error' : undefined}
@@ -99,7 +115,7 @@ export default function Nota({ chosen, name, setName }) {
                 <tr>
                   <th scope="col">Banyaknya</th>
                   <th scope="col">Nama barang</th>
-                  <th scope="col">Mulai paket</th>
+                  <th scope="col">Paket</th>
                 </tr>
               </thead>
               <tbody>
@@ -114,7 +130,7 @@ export default function Nota({ chosen, name, setName }) {
                   <tr>
                     <td />
                     <td colSpan={2}>
-                      <a href="#rak">Ambil isinya dari rak</a>
+                      <a href="#rak">Pilih isinya dulu</a>
                     </td>
                   </tr>
                 )}
@@ -129,7 +145,7 @@ export default function Nota({ chosen, name, setName }) {
               <tfoot>
                 <tr>
                   <th scope="row" colSpan={2}>
-                    {plan ? `Paket ${plan.name}, jadi ${plan.time}` : 'Jumlah'}
+                    {plan ? `Paket ${plan.name}, ${plan.time}` : 'Jumlah'}
                   </th>
                   <td>{plan ? plan.price : '–'}</td>
                 </tr>
@@ -141,7 +157,10 @@ export default function Nota({ chosen, name, setName }) {
               <textarea
                 rows={2}
                 value={note}
-                onChange={(event) => setNote(event.target.value)}
+                onChange={(event) => {
+                  setNote(event.target.value);
+                  setStatus('idle');
+                }}
                 maxLength={600}
                 placeholder="Contoh: sudah punya logo, perlu tayang bulan depan"
               />
@@ -149,23 +168,28 @@ export default function Nota({ chosen, name, setName }) {
 
             <a
               className="nota-send"
-              href={chatLink(orderMessage({ name: name || 'usaha saya', note, chosen }))}
+              href={chatLink(orderMessage({ name: name || 'usaha saya', note, chosen, link }))}
               target="_blank"
               rel="noopener noreferrer"
               onClick={send}
             >
-              Kirim lewat WhatsApp
+              {copied ? 'Buka WhatsApp lagi' : 'Kirim lewat WhatsApp'}
             </a>
             <p className="nota-status" role="status">
-              {status === 'sent' && 'WhatsApp terbuka dengan isi nota ini. Tekan kirim di sana.'}
+              {copied && 'Pesannya sudah siap di WhatsApp. Tekan kirim di sana supaya sampai ke kami.'}
             </p>
+            {copied && chosen.length > 0 && (
+              <ShareButton link={link} className="nota-share">
+                Salin tautan contoh websitenya
+              </ShareButton>
+            )}
           </form>
         </div>
       </div>
 
       <footer className="wrap footer">
         <p>© {new Date().getFullYear()} Ratelier</p>
-        <a href="#rak">Kembali ke rak</a>
+        <a href="#rak">Kembali ke atas</a>
       </footer>
     </section>
   );
